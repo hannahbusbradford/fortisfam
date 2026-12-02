@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortis Product-to-Table Studio</title>
+<style>
+:root{--paper:#fcf6e8;--paper-2:#fffaf1;--bg:#f2ead7;--ink:#40372e;--muted:#73695f;--line:#d7c9ad;--shadow:0 10px 26px rgba(73,57,33,.08);--green:#7c9d74;--blue:#6f8cab;--peach:#d89a68;--red:#c96b62;--gold:#d1b062;--radius:18px;--food:#d89a68;--psych:#9b8bc2;--math:#6f8cab;--english:#7c9d74;--culinary:#c96b62;}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.55 'Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#f7f0e1 0,#f1e6cf 100%);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:radial-gradient(rgba(120,92,44,.18) .7px, transparent .7px);background-size:14px 14px;mix-blend-mode:multiply}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+header{padding:24px 0 18px}
+.hero{background:var(--paper);border:2px solid #d2c09b;border-radius:26px;padding:22px 24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:160px;height:160px;background:radial-gradient(circle at center, rgba(209,176,98,.20), transparent 65%)}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a7658;font-weight:700}
+h1{margin:6px 0 8px;font-size:clamp(28px,4vw,42px);line-height:1.1}
+.hero p{margin:0;color:var(--muted);max-width:860px}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tab{border:2px solid var(--line);background:#fffaf0;border-radius:999px;padding:10px 16px;font-weight:700;color:#695845}
+.tab.active{background:#f0e0bf;border-color:#c9ab63;box-shadow:inset 0 -3px 0 rgba(125,90,36,.12)}
+main{padding:8px 0 40px}
+.view{display:none}
+.view.active{display:block}
+.grid{display:grid;gap:18px}
+.grid.overview{grid-template-columns:1.1fr .9fr}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;position:relative}
+.card h2,.card h3{margin:0 0 8px}
+.muted{color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.field label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#8d785e;font-weight:700;margin:0 0 5px}
+.field input,.field textarea,.field select{width:100%;border:2px solid #dbcdb0;border-radius:12px;background:var(--paper-2);padding:10px 12px;color:var(--ink)}
+.field textarea{min-height:84px;resize:vertical}
+.field.full{grid-column:1/-1}
+.palette{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.palette input[type=color]{width:46px;height:46px;border:none;background:none;padding:0}
+.action-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.btn{border:2px solid #cfbf9d;background:#fffaf0;border-radius:12px;padding:9px 14px;font-weight:700;color:#5f503f}
+.btn.primary{background:#d9e7d0;border-color:#9fbc93}
+.btn.warn{background:#f3ddd8;border-color:#d39b93}
+.product-preview{display:grid;grid-template-columns:1fr 190px;gap:16px;align-items:stretch}
+.preview-art{border:2px dashed #cfbf9d;border-radius:18px;min-height:180px;background:linear-gradient(160deg,rgba(255,255,255,.6),rgba(229,216,187,.6));display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;position:relative;overflow:hidden}
+.preview-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent,transparent 10px,rgba(125,90,36,.05) 10px,rgba(125,90,36,.05) 12px)}
+.cookie-stack{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #f1cf8e, #c9874f 70%);box-shadow:0 7px 0 rgba(123,93,52,.15);position:relative;z-index:1}
+.cookie-stack:before,.cookie-stack:after{content:"";position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%, #f2d49b, #bf7b49 70%);width:110px;height:110px;left:-28px;top:34px;z-index:-1;opacity:.93}
+.cookie-stack:after{left:28px;top:40px;opacity:.85}
+.chips span{display:inline-block;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;margin:0 7px 7px 0;background:#f2ead7;border:1px solid #d8c9aa}
+.swatches{display:flex;gap:8px;margin-top:10px}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid rgba(0,0,0,.12)}
+.progress-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric{background:#fffaf0;border:2px dashed #d6c7aa;border-radius:16px;padding:14px}
+.metric strong{display:block;font-size:28px;line-height:1;margin-bottom:6px}
+.research-list{display:grid;gap:10px}
+.research-item{border-left:5px solid var(--blue);background:#fffaf0;border-radius:0 14px 14px 0;padding:12px 14px}
+.research-item.food{border-left-color:var(--food)} .research-item.psych{border-left-color:var(--psych)} .research-item.math{border-left-color:var(--math)} .research-item.english{border-left-color:var(--english)} .research-item.culinary{border-left-color:var(--culinary)}
+.research-item h4{margin:0 0 4px;font-size:15px}
+.research-item p{margin:0}
+.stagebar{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px}
+.stage-pill{padding:7px 11px;border-radius:999px;border:2px solid #d6c5a0;background:#faf2de;font-size:12px;font-weight:700;color:#7d6b4d}
+.stage-pill.active{background:#e7f1dd;border-color:#9fbc93;color:#4b6646}
+.workspace-top{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.week-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.week-btn{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:14px;text-align:left}
+.week-btn.active{border-color:#c9ab63;background:#f8ecd2}
+.week-btn strong{display:block;font-size:17px;margin:3px 0}
+.workspace-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0 18px}
+.mini{background:#fffaf0;border:2px dashed #d6c7aa;border-radius:14px;padding:12px}
+.dept-list{display:grid;gap:12px}
+details.dept{background:var(--paper);border:2px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:#fbf4e4}
+.dept-left h3{margin:0 0 4px;font-size:18px}
+.dept-left p{margin:0;color:var(--muted)}
+.summary-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.badge{padding:5px 8px;border-radius:999px;font-size:11px;font-weight:800;border:1px solid #d8c9aa;background:#f4ebd6}
+.badge.ready{background:#deeed6;border-color:#a9c899;color:#446042}
+.badge.done{background:#d9ecf6;border-color:#9abfd5;color:#416074}
+.dept-body{padding:0 16px 16px;border-top:1px solid #e1d5bd}
+.objective{display:grid;grid-template-columns:30px 1fr;gap:10px;margin-top:12px}
+.objective-num{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f1e6ca;font-weight:800;color:#745e41}
+.objective textarea,.paper-box textarea{width:100%;border:2px solid #dbcdb0;border-radius:12px;background:#fffdf7;padding:10px 12px;color:var(--ink)}
+.objective textarea{min-height:86px}
+.paper-toggle{margin-top:14px}
+.paper-toggle summary{padding:10px 0;font-weight:800;color:#6b593f}
+.paper-box textarea{min-height:180px;resize:vertical}
+.handoff{margin-top:12px;background:#faf1dc;border-left:5px solid #ceb16d;border-radius:0 14px 14px 0;padding:12px 14px}
+.footer-note{margin-top:24px;color:var(--muted);font-size:13px}
+.notice{margin:0 0 14px;background:#fffaf0;border:2px solid #dccba8;border-left:6px solid #9fbc93;border-radius:14px;padding:12px 14px}
+.notice.error{border-left-color:#c96b62}
+.hidden{display:none!important}
+@media (max-width: 980px){.grid.overview,.product-preview,.workspace-summary{grid-template-columns:1fr} .profile-fields{grid-template-columns:1fr} }
+@media (max-width: 760px){.wrap{padding:0 14px} .week-tabs,.progress-grid{grid-template-columns:1fr} .workspace-summary{grid-template-columns:repeat(2,1fr)} summary{flex-direction:column} }
+
+.json-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 16px}.research-item .paper-excerpt{white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto;margin-top:8px}.research-item details summary{padding:8px 0;font-size:13px}.profile-wrap summary{padding:6px 0}.profile-wrap summary h2{margin:0}.dept[data-dept="food"]{border-left:6px solid var(--food)}.dept[data-dept="psych"]{border-left:6px solid var(--psych)}.dept[data-dept="math"]{border-left:6px solid var(--math)}.dept[data-dept="english"]{border-left:6px solid var(--english)}.dept[data-dept="culinary"]{border-left:6px solid var(--culinary)}
+@media print{.json-bar,.nav,.action-row,.notice{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Fortis Academy · Product-to-Table</div>
+      <h1>Faculty Product Studio</h1>
+      <p>The product overview reflects saved departmental work. Edit the product profile, research objectives and weekly papers in the workspace.</p>
+      <div class="nav">
+        <button class="tab active" id="tabOverview" type="button">Main Product Page</button>
+        <button class="tab" id="tabWorkspace" type="button">Weekly Workspace</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="notice" class="notice hidden" role="status"></div>
+  <div class="card json-bar" style="margin-bottom:18px"><div><strong>Project JSON</strong><div id="jsonState" class="small" aria-live="polite">Loading project…</div></div><div class="action-row" style="margin:0"><button class="btn" id="importJSON" type="button">Open JSON</button><button class="btn primary" id="exportJSON" type="button">Download JSON</button><button class="btn hidden" id="connectJSON" type="button">Link local JSON file</button><button class="btn hidden" id="writeJSON" type="button">Save to linked file</button><input type="file" id="jsonFile" accept=".json,application/json" hidden></div></div>
+
+  <section id="overviewView" class="view active">
+    <div class="grid">
+      <div class="card">
+        <div class="action-row" style="justify-content:space-between;margin:0 0 12px"><h2>Live product front page</h2><button class="btn" id="openWorkspace" type="button">Edit workspace →</button></div>
+        <div class="product-preview">
+          <div>
+            <div class="chips" id="previewChips"></div>
+            <h3 id="previewName">Project 001 Cookie</h3>
+            <p class="muted" id="previewDescription"></p>
+            <div class="swatches">
+              <div class="swatch" id="swatch1"></div>
+              <div class="swatch" id="swatch2"></div>
+              <div class="swatch" id="swatch3"></div>
+            </div>
+            <p style="margin-top:14px"><strong>Current research stage:</strong> <span id="previewStage"></span></p>
+            <p class="muted" id="previewStatus"></p>
+          </div>
+          <div class="preview-art">
+            <div>
+              <div class="cookie-stack"></div>
+              <div class="small" style="margin-top:14px">Illustrative product sketch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>Research pulse</h2>
+      <p class="muted">This summary updates from the saved work in the weekly workspace. Use it as the “what everyone sees first” page.</p>
+      <div class="stagebar" id="stageBar"></div>
+      <div class="progress-grid" style="margin-top:16px">
+        <div class="metric"><div class="small">Current week</div><strong id="metricWeek">1</strong><div id="metricWeekLabel" class="muted"></div></div>
+        <div class="metric"><div class="small">Objective sets ready</div><strong id="metricReady">0/5</strong><div class="muted">Departments that marked weekly objectives ready.</div></div>
+        <div class="metric"><div class="small">Weekly papers complete</div><strong id="metricComplete">0/5</strong><div class="muted">Departments that finished their paper for the week.</div></div>
+      </div>
+      <div class="research-list" id="researchList" style="margin-top:18px"></div>
+      <div class="action-row">
+        <button id="jumpCurrentWeek" class="btn" type="button">Open current week workspace</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="workspaceView" class="view">
+    <div class="workspace-top">
+      <div>
+        <h2 style="margin:0">Weekly workspace</h2>
+        <p class="muted" style="margin:4px 0 0">Edit the departmental objectives, write the live paper for the week, and mark sections complete.</p>
+      </div>
+      <button id="backToOverview" class="btn" type="button">Back to main product page</button>
+    </div>
+
+          <details class="card profile-wrap" style="margin-bottom:18px">
+        <summary><h2>Product profile &amp; brand settings</h2><span class="small">Edit ▾</span></summary>
+        <p class="muted">This is the shared identity card for the product. Teachers can update it as research narrows the final direction.</p>
+        <div class="profile-fields">
+          <div class="field"><label>Product name</label><input id="productName" type="text"></div>
+          <div class="field"><label>Product type</label><input id="productType" type="text"></div>
+          <div class="field full"><label>Short description</label><textarea id="productDescription"></textarea></div>
+          <div class="field"><label>Target customer</label><input id="targetCustomer" type="text"></div>
+          <div class="field"><label>Brand tone</label><input id="brandTone" type="text"></div>
+          <div class="field full"><label>Packaging notes</label><textarea id="packagingNotes"></textarea></div>
+          <div class="field"><label>Price target</label><input id="priceTarget" type="text" placeholder="$1.50 each, 2 for $3, etc."></div>
+          <div class="field"><label>Current stage</label><select id="currentStage"><option>Research</option><option>Prototype</option><option>Revision</option><option>Ready for sale</option></select></div>
+          <div class="field full"><label>Status note</label><textarea id="statusNote"></textarea></div>
+          <div class="field full">
+            <label>Brand colors</label>
+            <div class="palette">
+              <div><input id="primaryColor" type="color"><div class="small">Primary</div></div>
+              <div><input id="secondaryColor" type="color"><div class="small">Secondary</div></div>
+              <div><input id="accentColor" type="color"><div class="small">Accent</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="action-row">
+          <button id="saveProfile" class="btn primary" type="button">Save product profile</button>
+          
+          <span class="small" id="profileMeta"></span>
+        </div>
+      </details>
+
+    <div class="week-tabs" id="weekTabs"></div>
+    <div class="workspace-summary">
+      <div class="mini"><div class="small">Selected week</div><strong id="wsWeek"></strong><div id="wsDates" class="muted"></div></div>
+      <div class="mini"><div class="small">Milestone</div><div id="wsMilestone"></div></div>
+      <div class="mini"><div class="small">Objective sets ready</div><strong id="wsReady"></strong><div class="muted">Marked by departments</div></div>
+      <div class="mini"><div class="small">Papers complete</div><strong id="wsComplete"></strong><div class="muted">Ready to add to packet</div></div>
+    </div>
+    <div class="dept-list" id="deptList"></div>
+    <p class="footer-note">Static edition: changes are saved in this browser. Download the project JSON to transfer work, or save to a linked local file in a supported browser. There is no automatic cross-device collaboration or live AI generation in this edition.</p>
+  </section>
+</main>
+<script id="seed" type="application/json">{
+  "project": "Cookie Development",
+  "weeks": [
+    {
+      "id": 1,
+      "title": "Research and Planning",
+      "dates": "Nov. 30–Dec. 4",
+      "start": "2026-11-30",
+      "end": "2026-12-04",
+      "milestone": "Consumer criteria, candidate formulations, preliminary costs and a trial plan.",
+      "departments": [
+        {
+          "id": "food",
+          "name": "Food Science",
+          "goal": "Investigate candidate formulations.",
+          "objectives": [
+            "How do published formulations differ in ingredient ratios and ingredient functions?",
+            "How do fat, sugar, flour and leavening influence spread, texture and browning?",
+            "Which measurable characteristics should the formulation achieve, based on consumer research?"
+          ],
+          "handoff": "Candidate formulations in grams, sources and a proposed test variable for Culinary.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "psych",
+          "name": "Psychology",
+          "goal": "Identify consumer needs.",
+          "objectives": [
+            "Who are the likely customers, and what motivates their purchase of a cookie?",
+            "Which attributes should be investigated: flavor, texture, appearance, portion size or price?",
+            "How can a survey or interview be designed to reduce leading questions and sampling bias?"
+          ],
+          "handoff": "Consumer research instrument and preliminary customer profile.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "math",
+          "name": "Mathematics",
+          "goal": "Establish the cost model.",
+          "objectives": [
+            "What are the supplier prices and package sizes for ingredients and packaging?",
+            "How can unit conversions and proportional reasoning determine the cost of quantities used?",
+            "Which expenses are fixed, variable or excluded from the school project budget?"
+          ],
+          "handoff": "Supplier price record and preliminary cost per batch.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "english",
+          "name": "English III",
+          "goal": "Analyze audience and competing brands.",
+          "objectives": [
+            "How do existing cookie brands use diction, imagery and rhetorical appeals?",
+            "How does the intended audience influence tone, message and product positioning?",
+            "Which claims are persuasive, and which require factual support?"
+          ],
+          "handoff": "Competitive messaging analysis and proposed brand direction.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "culinary",
+          "name": "Culinary",
+          "goal": "Plan prototype production.",
+          "objectives": [
+            "How can the candidate formulation be translated into a standardized production procedure?",
+            "Which mixing, portioning and baking conditions must be controlled during trials?",
+            "What measurements and safety controls are necessary before prototypes are produced?"
+          ],
+          "handoff": "Trial plan, production procedure and safety checkpoints for instructor review.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Development and Experimentation",
+      "dates": "Dec. 7–11",
+      "start": "2026-12-07",
+      "end": "2026-12-11",
+      "milestone": "Trial evidence, revised formulation, cost model and brand concept.",
+      "departments": [
+        {
+          "id": "food",
+          "name": "Food Science",
+          "goal": "Test and refine the formulation.",
+          "objectives": [
+            "What single variable can be changed in a controlled baking trial?",
+            "What do measurements of mass, diameter, texture and yield indicate about the effect of that change?",
+            "Which formulation performs best, and what evidence supports the selection?"
+          ],
+          "handoff": "Revised formulation, trial data and ingredient quantities for Mathematics and Culinary.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "psych",
+          "name": "Psychology",
+          "goal": "Collect and interpret consumer evidence.",
+          "objectives": [
+            "What patterns emerge from surveys or permitted prototype feedback?",
+            "How does willingness to pay vary across the sample?",
+            "What limitations affect the conclusions, and which product features should be prioritized?"
+          ],
+          "handoff": "Preference results and price expectations for Food Science, Mathematics and English III.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "math",
+          "name": "Mathematics",
+          "goal": "Model pricing and profitability.",
+          "objectives": [
+            "How does the revised formulation and measured sellable yield affect unit cost?",
+            "Which selling prices are supported by consumer research and competing products?",
+            "How do changes in price, yield and sales volume affect profit, margin and break-even volume?"
+          ],
+          "handoff": "Pricing recommendation and scenario analysis for the product team.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "english",
+          "name": "English III",
+          "goal": "Develop and critique the brand concept.",
+          "objectives": [
+            "What name, description and visual identity reflect consumer findings?",
+            "How can advertising communicate a specific product benefit without unsupported claims?",
+            "What feedback can be used to compare alternative drafts and revise the message?"
+          ],
+          "handoff": "Draft package artwork and advertising copy for consumer review.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "culinary",
+          "name": "Culinary",
+          "goal": "Conduct and evaluate prototype trials.",
+          "objectives": [
+            "How do controlled changes affect texture, dimensions, appearance and sellable yield?",
+            "Which defects occur and how can the procedure or formulation be revised?",
+            "Which trial best meets the product criteria established by Food Science and Psychology?"
+          ],
+          "handoff": "Trial records, measured yield and recommended standardized process.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Manufacturing and Commercialization",
+      "dates": "Dec. 14–18",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "milestone": "Final product, actual sales, financial results and customer feedback.",
+      "departments": [
+        {
+          "id": "food",
+          "name": "Food Science",
+          "goal": "Validate product and packaging specifications.",
+          "objectives": [
+            "Which food-contact packaging materials provide suitable moisture and grease barriers?",
+            "How do seal integrity, storage conditions and package cost influence selection?",
+            "Which formulation, storage instructions and packaging specifications are supported by the evidence?"
+          ],
+          "handoff": "Final formulation and packaging recommendation for Culinary and English III; shelf-life claims require validation.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "psych",
+          "name": "Psychology",
+          "goal": "Evaluate the final product and message.",
+          "objectives": [
+            "How do consumers respond to the revised product and proposed branding?",
+            "Which features or messages appear to influence purchase intent?",
+            "What do actual sales and customer feedback suggest about the original consumer predictions?"
+          ],
+          "handoff": "Evidence-based target-market recommendation and post-sale evaluation.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "math",
+          "name": "Mathematics",
+          "goal": "Reconcile projected and actual results.",
+          "objectives": [
+            "How many units should be produced within the approved budget and expected demand?",
+            "How much revenue and expense did the project actually generate?",
+            "How do actual profit, waste and unsold inventory compare with the financial projection?"
+          ],
+          "handoff": "Final production recommendation and financial reconciliation after sales.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "english",
+          "name": "English III",
+          "goal": "Finalize publication-ready materials.",
+          "objectives": [
+            "How can the final message be refined using consumer and prototype feedback?",
+            "Which ingredient, allergen, quantity, storage and other label details must be verified with staff?",
+            "How effectively did the published message communicate value during the product launch?"
+          ],
+          "handoff": "Approved package artwork and marketing copy, with revision rationale.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "culinary",
+          "name": "Culinary",
+          "goal": "Manufacture and release the final product.",
+          "objectives": [
+            "How can the approved procedure be scaled while maintaining portion and quality consistency?",
+            "Which sanitation, allergen, labeling and packaging checks must be completed before sale?",
+            "How does actual yield and product quality compare with the approved specifications?"
+          ],
+          "handoff": "Production and quality record; finished, packaged product for teacher-approved sale.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        }
+      ]
+    }
+  ],
+  "profile": {
+    "productName": "Project 001 Cookie",
+    "productDescription": "A student-developed cookie product that will evolve through research, testing, branding and sales.",
+    "productType": "Cookie",
+    "targetCustomer": "Students and staff",
+    "brandTone": "Homemade • student-created • approachable",
+    "primaryColor": "#c57c4d",
+    "secondaryColor": "#7ba37b",
+    "accentColor": "#cc5f52",
+    "packagingNotes": "Individually packaged or small bakery-style sleeve based on research findings.",
+    "priceTarget": "",
+    "currentStage": "Research",
+    "statusNote": "Update this after teams agree on the direction of the product."
+  }
+}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const seed=JSON.parse(document.getElementById('seed').textContent);
+const localMode = true;
+const storageKey='fortis-pbl-overview-v1';
+let data=null; let weekId=1; let linkedFile=null; let diskDirty=false; let writeBusy=false; let opened=new Set(); let paperOpened=new Set();
+const deptColors={food:'food',psych:'psych',math:'math',english:'english',culinary:'culinary'};
+function currentWeek(){return data.weeks.find(w=>w.id===weekId)}
+function notice(text,error=false){const n=$('notice'); if(!text){n.className='notice hidden'; n.textContent=''; return;} n.className='notice'+(error?' error':''); n.textContent=text;}
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function ensureShape(d){
+  let out={...clone(seed),...clone(d||{})}; out.weeks=clone(seed.weeks); out.profile=clone(seed.profile);
+  if(d && d.profile) out.profile={...out.profile,...d.profile};
+  if(d && Array.isArray(d.weeks)){
+    out.weeks.forEach(w=>{
+      const sw=d.weeks.find(x=>x.id===w.id); if(!sw) return;
+      Object.assign(w,Object.fromEntries(Object.entries(sw).filter(([k])=>k!=="departments"))); w.title=sw.title||w.title; w.dates=sw.dates||w.dates; w.milestone=sw.milestone||w.milestone;
+      w.departments.forEach(dep=>{
+        const sd=(sw.departments||[]).find(x=>x.id===dep.id); if(!sd) return;
+        Object.assign(dep,sd); dep.goal=sd.goal||dep.goal; dep.handoff=sd.handoff||dep.handoff;
+        if(Array.isArray(sd.objectives)&&sd.objectives.length===3) dep.objectives=sd.objectives.map(v=>typeof v==='string'?v:'');
+        dep.status = sd.status==='ready' ? 'ready' : 'draft';
+        dep.revision = Number.isInteger(sd.revision)?sd.revision:0;
+        dep.updated_at = typeof sd.updated_at==='string'?sd.updated_at:null;
+        dep.paper_text = typeof sd.paper_text==='string'?sd.paper_text:'';
+        dep.paper_revision = Number.isInteger(sd.paper_revision)?sd.paper_revision:0;
+        dep.paper_updated_at = typeof sd.paper_updated_at==='string'?sd.paper_updated_at:null;
+        dep.paper_complete = sd.paper_complete===true;
+        dep.paper_completed_at = typeof sd.paper_completed_at==='string'?sd.paper_completed_at:null;
+      })
+    })
+  }
+  return out;
+}
+function validJSON(d){return d && Array.isArray(d.weeks) && seed.weeks.every(w=>{const a=d.weeks.find(x=>x&&x.id===w.id);return a&&Array.isArray(a.departments)&&w.departments.every(r=>{const b=a.departments.find(x=>x&&x.id===r.id);return b&&Array.isArray(b.objectives)&&b.objectives.length===3&&b.objectives.every(v=>typeof v==='string')&&(b.paper_text===undefined||typeof b.paper_text==='string')})}) && (!d.profile || (typeof d.profile==='object'&&!Array.isArray(d.profile)));}
+function statusText(message){$('jsonState').textContent=message;}
+async function loadData(){
+  let raw=null; try{raw=localStorage.getItem(storageKey)}catch{}
+  if(raw){try{const parsed=JSON.parse(raw);if(validJSON(parsed)){data=ensureShape(parsed);statusText('Restored browser autosave · export JSON to share.');}}catch{}}
+  if(!data && location.protocol!=='file:'){try{const res=await fetch('./objectives.json',{cache:'no-store'});if(!res.ok)throw Error();const parsed=await res.json();if(!validJSON(parsed))throw Error();data=ensureShape(parsed);statusText('Loaded objectives.json · edits save in this browser.');}catch{}}
+  if(!data){data=ensureShape(seed);statusText('Starter project · open objectives.json to restore an existing project.');}
+  renderAll();
+}
+function persistLocal(){
+  diskDirty=true;
+  try{localStorage.setItem(storageKey,JSON.stringify(data));statusText(linkedFile?'Browser autosaved · save to linked file to update disk.':'Browser autosaved · download JSON to transfer or back up.');}
+  catch{statusText('Browser storage unavailable · download JSON before closing.');}
+}
+async function importProject(file){
+  if(!file)return false;
+  if(file.size>20*1024*1024)throw Error('JSON exceeds the 20 MB limit.');
+  const parsed=JSON.parse(await file.text());if(!validJSON(parsed))throw Error('Not a valid Fortis project JSON.');
+  if(!confirm('Replace the project currently open in this browser with '+file.name+'? Download a backup first if needed.'))return false;
+  data=ensureShape(parsed);opened.clear();paperOpened.clear();weekId=1;linkedFile=null;renderAll();persistLocal();statusText('Imported '+file.name+' · browser copy saved.');return true;
+}
+$('importJSON').onclick=()=>$('jsonFile').click();
+$('jsonFile').onchange=async e=>{try{if(await importProject(e.target.files[0]))updateFileButtons()}catch(err){notice(err.message,true)}finally{e.target.value=''}};
+$('exportJSON').onclick=()=>{if(!data)return;const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='objectives.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);statusText('JSON export created · browser autosave retained.');};
+function updateFileButtons(){$('writeJSON').classList.toggle('hidden',!linkedFile);$('connectJSON').classList.toggle('hidden',typeof window.showOpenFilePicker!=='function');}
+$('connectJSON').onclick=async()=>{try{const [handle]=await window.showOpenFilePicker({types:[{description:'Project JSON',accept:{'application/json':['.json']}}],multiple:false});if(await importProject(await handle.getFile())){linkedFile=handle;diskDirty=false;statusText('Linked '+handle.name+' · use Save to linked file to write changes.');updateFileButtons();}}catch(e){if(e.name!=='AbortError')notice(e.message,true)}};
+$('writeJSON').onclick=async()=>{if(!linkedFile||writeBusy)return;writeBusy=true;try{if(!confirm('Overwrite '+linkedFile.name+' with the current project? This does not merge other people’s edits.'))return;const writer=await linkedFile.createWritable();await writer.write(JSON.stringify(data,null,2)+'\n');await writer.close();diskDirty=false;statusText('Saved to '+linkedFile.name+' · '+new Date().toLocaleTimeString());}catch(e){notice('File write failed: '+e.message+'. Download JSON instead.',true)}finally{writeBusy=false}};
+updateFileButtons();
+function setView(name){
+  const overview = name==='overview';
+  $('overviewView').classList.toggle('active',overview); $('workspaceView').classList.toggle('active',!overview);
+  $('tabOverview').classList.toggle('active',overview); $('tabWorkspace').classList.toggle('active',!overview);
+}
+function profile(){ return data.profile; }
+function renderProfileFields(){
+  const p=profile();
+  ['productName','productDescription','productType','targetCustomer','brandTone','packagingNotes','priceTarget','currentStage','statusNote','primaryColor','secondaryColor','accentColor'].forEach(id=>{ if($(id)) $(id).value = p[id] || ''; });
+  $('profileMeta').textContent = p.updated_at ? 'Last updated: '+new Date(p.updated_at).toLocaleString() : 'Not yet edited.';
+}
+function renderOverview(){
+  const p=profile();
+  $('previewName').textContent = p.productName || 'Unnamed product';
+  $('previewDescription').textContent = p.productDescription || 'Add a short description of the product direction here.';
+  $('previewStage').textContent = p.currentStage || 'Research';
+  $('previewStatus').textContent = p.statusNote || '';
+  $('swatch1').style.background=p.primaryColor||'#c57c4d'; $('swatch2').style.background=p.secondaryColor||'#7ba37b'; $('swatch3').style.background=p.accentColor||'#cc5f52';
+  const chips=$('previewChips'); chips.innerHTML='';
+  [p.productType,p.targetCustomer,p.brandTone,p.priceTarget && ('Target price: '+p.priceTarget)].filter(Boolean).forEach(t=>{ const s=document.createElement('span'); s.textContent=t; chips.appendChild(s); });
+  const stages=['Research','Prototype','Revision','Ready for sale'];
+  const bar=$('stageBar'); bar.innerHTML='';
+  stages.forEach(stage=>{ const d=document.createElement('div'); d.className='stage-pill'+((p.currentStage||'Research')===stage?' active':''); d.textContent=stage; bar.appendChild(d); });
+  const w=currentWeek();
+  $('metricWeek').textContent='Week '+w.id; $('metricWeekLabel').textContent=w.title+' · '+w.dates;
+  const ready=w.departments.filter(d=>d.status==='ready').length;
+  const complete=w.departments.filter(d=>d.paper_complete).length;
+  $('metricReady').textContent=ready+'/5'; $('metricComplete').textContent=complete+'/5';
+  const list=$('researchList'); list.innerHTML='';
+  w.departments.forEach(dep=>{
+    const div=document.createElement('div'); div.className='research-item '+deptColors[dep.id];
+    const h=document.createElement('h4'); h.textContent=dep.name + ' · ' + (dep.paper_complete?'Paper complete':'In progress');
+    const p1=document.createElement('p'); p1.innerHTML='<strong>Focus:</strong> '+escapeHtml(dep.goal);
+    const p2=document.createElement('p'); p2.style.marginTop='6px'; p2.innerHTML='<strong>Research signal:</strong> '+escapeHtml(dep.objectives[0]||'No objective entered.');
+    const p3=document.createElement('p'); p3.style.marginTop='6px'; p3.innerHTML='<strong>Planned handoff:</strong> '+escapeHtml(dep.handoff);
+    div.append(h,p1,p2,p3);const research=document.createElement('details');const label=document.createElement('summary');label.textContent=dep.paper_text.trim()?'Read saved weekly paper':'No weekly paper submitted';research.append(label);if(dep.paper_text.trim()){const text=document.createElement('div');text.className='paper-excerpt';text.textContent=dep.paper_text;research.append(text)}div.append(research); list.appendChild(div);
+  });
+}
+function escapeHtml(text){ return String(text).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function renderWeekTabs(){
+  const host=$('weekTabs'); host.innerHTML='';
+  data.weeks.forEach(w=>{
+    const b=document.createElement('button'); b.type='button'; b.className='week-btn'+(w.id===weekId?' active':'');
+    const ready=w.departments.filter(d=>d.status==='ready').length;
+    const complete=w.departments.filter(d=>d.paper_complete).length;
+    b.innerHTML='<div class="small">Week '+w.id+'</div><strong>'+escapeHtml(w.title)+'</strong><div class="muted">'+escapeHtml(w.dates)+'</div><div class="small" style="margin-top:8px">'+ready+'/5 ready · '+complete+'/5 papers complete</div>';
+    b.onclick=()=>{weekId=w.id; renderAll();}; host.appendChild(b);
+  });
+}
+function renderWorkspaceSummary(){
+  const w=currentWeek();
+  $('wsWeek').textContent='Week '+w.id+' · '+w.title; $('wsDates').textContent=w.dates; $('wsMilestone').textContent=w.milestone;
+  $('wsReady').textContent=w.departments.filter(d=>d.status==='ready').length+'/5'; $('wsComplete').textContent=w.departments.filter(d=>d.paper_complete).length+'/5';
+}
+function renderDepartments(){
+  const host=$('deptList'); host.innerHTML=''; const w=currentWeek();
+  w.departments.forEach(dep=>{
+    const key=w.id+'-'+dep.id; const details=document.createElement('details'); details.className='dept'; details.dataset.dept=dep.id; details.open=opened.has(key);details.addEventListener('toggle',()=>{if(details.open)opened.add(key);else opened.delete(key)});
+    const summary=document.createElement('summary');
+    summary.innerHTML='<div class="dept-left"><h3>'+escapeHtml(dep.name)+'</h3><p>'+escapeHtml(dep.goal)+'</p></div>'+
+      '<div class="summary-badges">'+
+      '<span class="badge '+(dep.status==='ready'?'ready':'')+'">Objectives '+(dep.status==='ready'?'ready':'draft')+'</span>'+
+      '<span class="badge '+(dep.paper_complete?'done':'')+'">Paper '+(dep.paper_complete?'complete':'in progress')+'</span>'+
+      '</div>';
+    const body=document.createElement('div'); body.className='dept-body';
+    dep.objectives.forEach((obj,i)=>{
+      const wrap=document.createElement('div'); wrap.className='objective';
+      const num=document.createElement('div'); num.className='objective-num'; num.textContent=String(i+1);
+      const ta=document.createElement('textarea'); ta.value=obj; ta.placeholder='Objective '+(i+1);
+      ta.maxLength=1200;ta.oninput=()=>{ dep.objectives[i]=ta.value; dep.status='draft';dep.updated_at=new Date().toISOString();persistLocal();renderOverview();renderWorkspaceSummary(); }; 
+      wrap.append(num,ta); body.appendChild(wrap);
+    });
+    const hand=document.createElement('div'); hand.className='handoff'; hand.innerHTML='<strong>Evidence to hand off:</strong> '+escapeHtml(dep.handoff); body.appendChild(hand);
+    const acts=document.createElement('div'); acts.className='action-row';
+    const saveBtn=document.createElement('button'); saveBtn.className='btn'; saveBtn.textContent='Save objectives'; saveBtn.onclick=()=>saveObjectives(dep,false);
+    const readyBtn=document.createElement('button'); readyBtn.className='btn primary'; readyBtn.textContent=dep.status==='ready'?'Update ready objectives':'Mark objectives ready'; readyBtn.onclick=()=>saveObjectives(dep,true);
+    const completeBtn=document.createElement('button'); completeBtn.className='btn '+(dep.paper_complete?'warn':''); completeBtn.textContent=dep.paper_complete?'Uncheck paper complete':'Mark paper complete'; completeBtn.onclick=()=>toggleComplete(dep,!dep.paper_complete);
+    const meta=document.createElement('span'); meta.className='small'; meta.textContent=(dep.updated_at?('Objectives saved: '+new Date(dep.updated_at).toLocaleString()):'');
+    acts.append(saveBtn,readyBtn,completeBtn,meta); body.appendChild(acts);
+    const paper=document.createElement('details'); paper.className='paper-toggle'; paper.open=paperOpened.has(key);paper.addEventListener('toggle',()=>{if(paper.open)paperOpened.add(key);else paperOpened.delete(key)});
+    const ps=document.createElement('summary'); ps.textContent='Live weekly paper'; paper.appendChild(ps);
+    const pbox=document.createElement('div'); pbox.className='paper-box';
+    const pta=document.createElement('textarea'); pta.value=dep.paper_text||''; pta.placeholder='Paste or type the weekly paper here. This autosaves in your browser.';
+    const pmeta=document.createElement('div'); pmeta.className='small'; pmeta.style.marginTop='8px';
+    pmeta.textContent=dep.paper_updated_at ? 'Last paper update: '+new Date(dep.paper_updated_at).toLocaleString() : 'No paper saved yet.';
+    pta.maxLength=40000;pta.oninput=()=>{ dep.paper_text=pta.value; dep.paper_revision=(dep.paper_revision||0)+1;dep.paper_updated_at=new Date().toISOString();persistLocal();pmeta.textContent='Browser autosave · '+new Date().toLocaleTimeString();renderOverview(); }; 
+    pbox.append(pta,pmeta); paper.appendChild(pbox); body.appendChild(paper);
+    details.append(summary,body); host.appendChild(details);
+  });
+}
+function renderAll(){ renderProfileFields(); renderOverview(); renderWeekTabs(); renderWorkspaceSummary(); renderDepartments(); }
+function saveProfile(){
+  const p=profile();
+  ['productName','productDescription','productType','targetCustomer','brandTone','packagingNotes','priceTarget','currentStage','statusNote','primaryColor','secondaryColor','accentColor'].forEach(id=>p[id]=$(id).value);
+  p.updated_at=new Date().toISOString();persistLocal();renderOverview();$('profileMeta').textContent='Browser autosaved · '+new Date().toLocaleTimeString();
+}
+function saveObjectives(dep,ready){
+  if(ready&&dep.objectives.some(v=>!v.trim())){notice('Fill in all three objectives before marking ready.',true);return}
+  dep.status=ready?'ready':'draft';dep.revision=(dep.revision||0)+1;dep.updated_at=new Date().toISOString();persistLocal();renderAll();notice(dep.name+' objectives saved.');
+}
+function toggleComplete(dep,value){dep.paper_complete=value;dep.paper_completed_at=value?new Date().toISOString():null;dep.revision=(dep.revision||0)+1;persistLocal();renderAll();notice(dep.name+' paper status updated.');}
+$('tabOverview').onclick=()=>setView('overview'); $('tabWorkspace').onclick=()=>setView('workspace'); $('openWorkspace').onclick=()=>setView('workspace'); $('backToOverview').onclick=()=>setView('overview'); $('jumpCurrentWeek').onclick=()=>setView('workspace');
+$('saveProfile').onclick=saveProfile;
+document.querySelectorAll('.profile-fields input,.profile-fields textarea,.profile-fields select').forEach(el=>el.addEventListener('input',()=>{if(data)saveProfile()}));
+loadData();
+</script>
+</body>
+</html>

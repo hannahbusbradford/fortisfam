@@ -1,0 +1,334 @@
+{
+  "project": "Cookie Development",
+  "weeks": [
+    {
+      "id": 1,
+      "title": "Research and Planning",
+      "dates": "Nov. 30–Dec. 4",
+      "start": "2026-11-30",
+      "end": "2026-12-04",
+      "milestone": "Consumer criteria, candidate formulations, preliminary costs and a trial plan.",
+      "departments": [
+        {
+          "id": "food",
+          "name": "Food Science",
+          "goal": "Investigate candidate formulations.",
+          "objectives": [
+            "How do published formulations differ in ingredient ratios and ingredient functions?",
+            "How do fat, sugar, flour and leavening influence spread, texture and browning?",
+            "Which measurable characteristics should the formulation achieve, based on consumer research?"
+          ],
+          "handoff": "Candidate formulations in grams, sources and a proposed test variable for Culinary.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "psych",
+          "name": "Psychology",
+          "goal": "Identify consumer needs.",
+          "objectives": [
+            "Who are the likely customers, and what motivates their purchase of a cookie?",
+            "Which attributes should be investigated: flavor, texture, appearance, portion size or price?",
+            "How can a survey or interview be designed to reduce leading questions and sampling bias?"
+          ],
+          "handoff": "Consumer research instrument and preliminary customer profile.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "math",
+          "name": "Mathematics",
+          "goal": "Establish the cost model.",
+          "objectives": [
+            "What are the supplier prices and package sizes for ingredients and packaging?",
+            "How can unit conversions and proportional reasoning determine the cost of quantities used?",
+            "Which expenses are fixed, variable or excluded from the school project budget?"
+          ],
+          "handoff": "Supplier price record and preliminary cost per batch.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "english",
+          "name": "English III",
+          "goal": "Analyze audience and competing brands.",
+          "objectives": [
+            "How do existing cookie brands use diction, imagery and rhetorical appeals?",
+            "How does the intended audience influence tone, message and product positioning?",
+            "Which claims are persuasive, and which require factual support?"
+          ],
+          "handoff": "Competitive messaging analysis and proposed brand direction.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "culinary",
+          "name": "Culinary",
+          "goal": "Plan prototype production.",
+          "objectives": [
+            "How can the candidate formulation be translated into a standardized production procedure?",
+            "Which mixing, portioning and baking conditions must be controlled during trials?",
+            "What measurements and safety controls are necessary before prototypes are produced?"
+          ],
+          "handoff": "Trial plan, production procedure and safety checkpoints for instructor review.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Development and Experimentation",
+      "dates": "Dec. 7–11",
+      "start": "2026-12-07",
+      "end": "2026-12-11",
+      "milestone": "Trial evidence, revised formulation, cost model and brand concept.",
+      "departments": [
+        {
+          "id": "food",
+          "name": "Food Science",
+          "goal": "Test and refine the formulation.",
+          "objectives": [
+            "What single variable can be changed in a controlled baking trial?",
+            "What do measurements of mass, diameter, texture and yield indicate about the effect of that change?",
+            "Which formulation performs best, and what evidence supports the selection?"
+          ],
+          "handoff": "Revised formulation, trial data and ingredient quantities for Mathematics and Culinary.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "psych",
+          "name": "Psychology",
+          "goal": "Collect and interpret consumer evidence.",
+          "objectives": [
+            "What patterns emerge from surveys or permitted prototype feedback?",
+            "How does willingness to pay vary across the sample?",
+            "What limitations affect the conclusions, and which product features should be prioritized?"
+          ],
+          "handoff": "Preference results and price expectations for Food Science, Mathematics and English III.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "math",
+          "name": "Mathematics",
+          "goal": "Model pricing and profitability.",
+          "objectives": [
+            "How does the revised formulation and measured sellable yield affect unit cost?",
+            "Which selling prices are supported by consumer research and competing products?",
+            "How do changes in price, yield and sales volume affect profit, margin and break-even volume?"
+          ],
+          "handoff": "Pricing recommendation and scenario analysis for the product team.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "english",
+          "name": "English III",
+          "goal": "Develop and critique the brand concept.",
+          "objectives": [
+            "What name, description and visual identity reflect consumer findings?",
+            "How can advertising communicate a specific product benefit without unsupported claims?",
+            "What feedback can be used to compare alternative drafts and revise the message?"
+          ],
+          "handoff": "Draft package artwork and advertising copy for consumer review.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "culinary",
+          "name": "Culinary",
+          "goal": "Conduct and evaluate prototype trials.",
+          "objectives": [
+            "How do controlled changes affect texture, dimensions, appearance and sellable yield?",
+            "Which defects occur and how can the procedure or formulation be revised?",
+            "Which trial best meets the product criteria established by Food Science and Psychology?"
+          ],
+          "handoff": "Trial records, measured yield and recommended standardized process.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Manufacturing and Commercialization",
+      "dates": "Dec. 14–18",
+      "start": "2026-12-14",
+      "end": "2026-12-18",
+      "milestone": "Final product, actual sales, financial results and customer feedback.",
+      "departments": [
+        {
+          "id": "food",
+          "name": "Food Science",
+          "goal": "Validate product and packaging specifications.",
+          "objectives": [
+            "Which food-contact packaging materials provide suitable moisture and grease barriers?",
+            "How do seal integrity, storage conditions and package cost influence selection?",
+            "Which formulation, storage instructions and packaging specifications are supported by the evidence?"
+          ],
+          "handoff": "Final formulation and packaging recommendation for Culinary and English III; shelf-life claims require validation.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "psych",
+          "name": "Psychology",
+          "goal": "Evaluate the final product and message.",
+          "objectives": [
+            "How do consumers respond to the revised product and proposed branding?",
+            "Which features or messages appear to influence purchase intent?",
+            "What do actual sales and customer feedback suggest about the original consumer predictions?"
+          ],
+          "handoff": "Evidence-based target-market recommendation and post-sale evaluation.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "math",
+          "name": "Mathematics",
+          "goal": "Reconcile projected and actual results.",
+          "objectives": [
+            "How many units should be produced within the approved budget and expected demand?",
+            "How much revenue and expense did the project actually generate?",
+            "How do actual profit, waste and unsold inventory compare with the financial projection?"
+          ],
+          "handoff": "Final production recommendation and financial reconciliation after sales.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "english",
+          "name": "English III",
+          "goal": "Finalize publication-ready materials.",
+          "objectives": [
+            "How can the final message be refined using consumer and prototype feedback?",
+            "Which ingredient, allergen, quantity, storage and other label details must be verified with staff?",
+            "How effectively did the published message communicate value during the product launch?"
+          ],
+          "handoff": "Approved package artwork and marketing copy, with revision rationale.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        },
+        {
+          "id": "culinary",
+          "name": "Culinary",
+          "goal": "Manufacture and release the final product.",
+          "objectives": [
+            "How can the approved procedure be scaled while maintaining portion and quality consistency?",
+            "Which sanitation, allergen, labeling and packaging checks must be completed before sale?",
+            "How does actual yield and product quality compare with the approved specifications?"
+          ],
+          "handoff": "Production and quality record; finished, packaged product for teacher-approved sale.",
+          "status": "draft",
+          "revision": 0,
+          "updated_at": null,
+          "paper_complete": false,
+          "paper_completed_at": null,
+          "paper_text": "",
+          "paper_revision": 0,
+          "paper_updated_at": null
+        }
+      ]
+    }
+  ],
+  "profile": {
+    "productName": "Project 001 Cookie",
+    "productDescription": "A student-developed cookie product that will evolve through research, testing, branding and sales.",
+    "productType": "Cookie",
+    "targetCustomer": "Students and staff",
+    "brandTone": "Homemade • student-created • approachable",
+    "primaryColor": "#c57c4d",
+    "secondaryColor": "#7ba37b",
+    "accentColor": "#cc5f52",
+    "packagingNotes": "Individually packaged or small bakery-style sleeve based on research findings.",
+    "priceTarget": "",
+    "currentStage": "Research",
+    "statusNote": "Update this after teams agree on the direction of the product."
+  }
+}
